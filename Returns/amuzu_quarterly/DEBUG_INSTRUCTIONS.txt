@@ -1,0 +1,71 @@
+═══════════════════════════════════════════════════════════════
+  AMUZU QUARTERLY RETURNS - DEBUG INSTRUCTIONS
+═══════════════════════════════════════════════════════════════
+
+STEP 1: RUN CONNECTION TEST
+───────────────────────────────────────────────────────────────
+Open this URL in your browser:
+  http://localhost/amuzu/public/test_connection.php
+
+This will show you:
+  ✓ PHP version and extensions
+  ✓ Database connection status
+  ✓ Users table status
+  ✓ Default users
+  ✓ Password verification
+  ✓ Session functionality
+
+STEP 2: FIX ANY ERRORS SHOWN
+───────────────────────────────────────────────────────────────
+Common fixes:
+
+  ❌ Database Connection Failed
+     → Check MySQL is running in XAMPP Control Panel
+     → Verify database 'amuzu_quarterly' exists
+     → Check config/database.php credentials
+
+  ❌ Users Table Not Found
+     → Import: migrations/schema.sql in phpMyAdmin
+
+  ❌ No Users Found
+     → Import: sample_data/sample_data.sql in phpMyAdmin
+
+  ❌ Password Verification Failed
+     → Run SQL: UPDATE users SET password_hash = 
+       '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi' 
+       WHERE username = 'admin';
+
+STEP 3: TEST LOGIN
+───────────────────────────────────────────────────────────────
+Once all tests pass:
+  1. Go to: http://localhost/amuzu/public/login.php
+  2. Username: admin
+  3. Password: admin123
+  4. Click Sign In
+
+STEP 4: FULL DEBUG (If Still Issues)
+───────────────────────────────────────────────────────────────
+Open: http://localhost/amuzu/public/login_debug.php
+
+This provides more detailed diagnostics.
+
+═══════════════════════════════════════════════════════════════
+QUICK REFERENCE
+═══════════════════════════════════════════════════════════════
+
+Test URLs:
+  • Connection Test:  http://localhost/amuzu/public/test_connection.php
+  • Full Debug:       http://localhost/amuzu/public/login_debug.php
+  • Login Page:       http://localhost/amuzu/public/login.php
+
+Default Credentials:
+  • Admin:      admin / admin123
+  • Data Entry: dataentry / admin123
+
+Database Setup:
+  • Create DB:  amuzu_quarterly
+  • Import:    migrations/schema.sql
+  • Import:    sample_data/sample_data.sql
+
+═══════════════════════════════════════════════════════════════
+

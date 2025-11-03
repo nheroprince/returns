@@ -1,0 +1,49 @@
+═══════════════════════════════════════════════════════════════
+  ✅ CORRECT URLS - Your folder is "amuzu"
+═══════════════════════════════════════════════════════════════
+
+Based on your htdocs folder structure, use these URLs:
+
+═══════════════════════════════════════════════════════════════
+PRIMARY URLs
+═══════════════════════════════════════════════════════════════
+
+1. ROOT TEST (verify files work):
+   http://localhost/amuzu/public/ROOT_TEST.php
+
+2. CREATE ADMIN USER (if no users exist):
+   http://localhost/amuzu/public/create_user.php
+
+3. LOGIN PAGE:
+   http://localhost/amuzu/public/login.php
+
+4. CONNECTION TEST:
+   http://localhost/amuzu/public/test_connection.php
+
+5. LOCATION FINDER:
+   http://localhost/amuzu/public/where_am_i.php
+
+═══════════════════════════════════════════════════════════════
+IMPORTANT
+═══════════════════════════════════════════════════════════════
+
+Your folder is named: amuzu
+NOT: amuzu_quarterly
+
+So use: /amuzu/public/ (not /amuzu_quarterly/public/)
+
+═══════════════════════════════════════════════════════════════
+NEXT STEPS
+═══════════════════════════════════════════════════════════════
+
+1. First: http://localhost/amuzu/public/create_user.php
+   Create admin user
+
+2. Then: http://localhost/amuzu/public/login.php
+   Login with: admin / admin123
+
+3. If getting "Not Found", verify files are in:
+   C:\xampp\htdocs\amuzu\public\
+
+═══════════════════════════════════════════════════════════════
+

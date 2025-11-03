@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════
+  CORRECT URLS TO ACCESS THE APPLICATION
+═══════════════════════════════════════════════════════════════
+
+Based on your file location, use these URLs:
+
+═══════════════════════════════════════════════════════════════
+PRIMARY ACCESS POINTS
+═══════════════════════════════════════════════════════════════
+
+1. INFO PAGE (Check file locations):
+   http://localhost/amuzu_quarterly/public/info.php
+
+2. CONNECTION TEST (Debug database):
+   http://localhost/amuzu_quarterly/public/test_connection.php
+
+3. LOGIN PAGE:
+   http://localhost/amuzu_quarterly/public/login.php
+
+4. DASHBOARD (After login):
+   http://localhost/amuzu_quarterly/public/dashboard.php
+
+═══════════════════════════════════════════════════════════════
+IF YOU GET "NOT FOUND" ERROR
+═══════════════════════════════════════════════════════════════
+
+This means files are NOT in htdocs. Do this:
+
+1. Copy folder to htdocs:
+   From: C:\Users\user\Documents\Returns\amuzu_quarterly
+   To:   C:\xampp\htdocs\amuzu_quarterly
+
+2. Then access: http://localhost/amuzu_quarterly/public/login.php
+
+═══════════════════════════════════════════════════════════════
+QUICK COPY COMMAND (PowerShell)
+═══════════════════════════════════════════════════════════════
+
+Run this in PowerShell (as Administrator):
+
+Copy-Item "C:\Users\user\Documents\Returns\amuzu_quarterly" "C:\xampp\htdocs\amuzu_quarterly" -Recurse -Force
+
+═══════════════════════════════════════════════════════════════
+VERIFY FILES ARE IN HTDOCS
+═══════════════════════════════════════════════════════════════
+
+Check if this file exists:
+C:\xampp\htdocs\amuzu_quarterly\public\login.php
+
+If it exists, then this URL should work:
+http://localhost/amuzu_quarterly/public/login.php
+
+If it doesn't exist, copy the files first!
+
+═══════════════════════════════════════════════════════════════
+

@@ -1,0 +1,83 @@
+═══════════════════════════════════════════════════════════════
+  QUICK INSTALLATION - Fix "Not Found" Error
+═══════════════════════════════════════════════════════════════
+
+PROBLEM: Files are not in Apache's web directory
+
+SOLUTION: Copy project to C:\xampp\htdocs\
+
+═══════════════════════════════════════════════════════════════
+METHOD 1: Copy Using Windows Explorer (Easiest)
+═══════════════════════════════════════════════════════════════
+
+1. Open Windows Explorer
+2. Go to: C:\Users\user\Documents\Returns\
+3. Right-click "amuzu_quarterly" folder → Copy
+4. Go to: C:\xampp\htdocs\
+5. Right-click → Paste
+6. Wait for copy to complete
+
+Then access:
+  http://localhost/amuzu_quarterly/public/login.php
+
+═══════════════════════════════════════════════════════════════
+METHOD 2: Use PowerShell Script
+═══════════════════════════════════════════════════════════════
+
+1. Open PowerShell as Administrator
+2. Navigate to project folder:
+   cd "C:\Users\user\Documents\Returns\amuzu_quarterly"
+
+3. Run the move script:
+   .\move_to_htdocs.ps1
+
+Or copy manually:
+   Copy-Item "C:\Users\user\Documents\Returns\amuzu_quarterly" "C:\xampp\htdocs\amuzu_quarterly" -Recurse
+
+═══════════════════════════════════════════════════════════════
+METHOD 3: Command Line (CMD)
+═══════════════════════════════════════════════════════════════
+
+1. Open Command Prompt as Administrator
+2. Run:
+   xcopy "C:\Users\user\Documents\Returns\amuzu_quarterly" "C:\xampp\htdocs\amuzu_quarterly\" /E /I /Y
+
+═══════════════════════════════════════════════════════════════
+AFTER COPYING - TEST ACCESS
+═══════════════════════════════════════════════════════════════
+
+Try these URLs:
+
+1. http://localhost/amuzu_quarterly/public/info.php
+   (Shows file location info)
+
+2. http://localhost/amuzu_quarterly/public/test_connection.php
+   (Tests database connection)
+
+3. http://localhost/amuzu_quarterly/public/login.php
+   (Login page)
+
+═══════════════════════════════════════════════════════════════
+VERIFY XAMPP IS RUNNING
+═══════════════════════════════════════════════════════════════
+
+1. Open XAMPP Control Panel
+2. Ensure Apache is running (green)
+3. Ensure MySQL is running (green)
+
+If not running, click "Start" buttons.
+
+═══════════════════════════════════════════════════════════════
+IF STILL NOT WORKING
+═══════════════════════════════════════════════════════════════
+
+1. Check XAMPP is installed at: C:\xampp\
+2. Verify htdocs folder exists: C:\xampp\htdocs\
+3. Test basic access: http://localhost
+   (Should show XAMPP dashboard)
+
+4. Check Apache error log:
+   C:\xampp\apache\logs\error.log
+
+═══════════════════════════════════════════════════════════════
+

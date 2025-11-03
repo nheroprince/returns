@@ -1,0 +1,218 @@
+AMUZU QUARTERLY RETURNS - ENTITY RELATIONSHIP DIAGRAM
+====================================================
+
+Main Entities:
+--------------
+users
+  - id (PK)
+  - username
+  - email
+  - password_hash
+  - role (admin/data_entry)
+  - full_name
+  - is_active
+  - created_at
+  - updated_at
+
+companies
+  - id (PK)
+  - name
+  - licence_no
+  - location
+  - registration_no
+  - contact_person
+  - contact_email
+  - contact_phone
+  - is_active
+  - created_at
+  - updated_at
+
+quarters
+  - id (PK)
+  - company_id (FK -> companies.id)
+  - quarter (1-4)
+  - year
+  - status (draft/submitted/approved)
+  - submitted_at
+  - submitted_by (FK -> users.id)
+  - approved_at
+  - approved_by (FK -> users.id)
+  - created_at
+  - updated_at
+
+Schedule Tables (all reference quarters):
+----------------------------------------
+capital_investment
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - company_id (FK -> companies.id)
+  - quarter
+  - year
+  - capital_invested_current
+  - capital_invested_cumulative
+  - officer_name
+  - officer_signature_path
+  - signature_date
+  - status
+  - created_by (FK -> users.id)
+
+import_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - product
+  - gfzb_form9_serial_no
+  - opening_stock_unit/volume/value
+  - additional_stock_unit/volume/value
+  - closing_stock_unit/volume/value
+  - comments
+  - created_by (FK -> users.id)
+
+export_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - gcnet_entry_number
+  - product
+  - volume_mt
+  - value_usd
+  - created_by (FK -> users.id)
+
+local_sales_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - product
+  - importer_name
+  - volume_mt
+  - value_usd
+  - vat_duties_paid
+  - fcvr_number
+  - fcvr_date
+  - created_by (FK -> users.id)
+
+employment_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - category (managerial/supervisory/technical_skilled/unskilled)
+  - male_count
+  - female_count
+  - nationals_count
+  - expatriates_count
+  - total_count
+  - created_by (FK -> users.id)
+
+salary_wage_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - category
+  - total_salary_usd
+  - created_by (FK -> users.id)
+
+income_tax_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - category
+  - total_income_usd
+  - total_tax_payable_usd
+  - created_by (FK -> users.id)
+
+social_security_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - category
+  - employer_contribution_usd
+  - employee_contribution_usd
+  - total_contribution_usd
+  - created_by (FK -> users.id)
+
+environmental_report_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - epa_permit_date
+  - product_activity
+  - report_type
+  - status
+  - permit_number
+  - created_by (FK -> users.id)
+
+factories_inspectorate_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - certification_date
+  - product_activity
+  - certification_type
+  - status
+  - certificate_number
+  - created_by (FK -> users.id)
+
+employees_training_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - training_type (nationals/expatriates)
+  - number_trained
+  - training_description
+  - cost_usd
+  - created_by (FK -> users.id)
+
+withholding_tax_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - service_company
+  - description
+  - gross_value_usd
+  - withholding_tax_percentage
+  - withholding_tax_amount_usd
+  - created_by (FK -> users.id)
+
+vehicle_exemptions_schedule
+  - id (PK)
+  - quarter_id (FK -> quarters.id)
+  - vehicle_make
+  - chassis_number
+  - engine_number
+  - registration_number
+  - date_of_exemption
+  - gfzb_form9_no
+  - consignor_info
+  - purchase_date
+  - issuing_officer
+  - created_by (FK -> users.id)
+
+Supporting Tables:
+------------------
+file_uploads
+  - id (PK)
+  - schedule_type
+  - schedule_id
+  - original_filename
+  - stored_filename
+  - file_path
+  - file_size
+  - mime_type
+  - uploaded_by (FK -> users.id)
+  - uploaded_at
+
+audit_log
+  - id (PK)
+  - user_id (FK -> users.id)
+  - action
+  - entity_type
+  - entity_id
+  - description
+  - ip_address
+  - user_agent
+  - created_at
+
+Relationships:
+--------------
+- users -> quarters (submitted_by, approved_by)
+- companies -> quarters (1:N)
+- quarters -> all schedules (1:N)
+- users -> all schedules (created_by)
+- users -> file_uploads (uploaded_by)
+- users -> audit_log (user_id)
+
+Key Constraints:
+----------------
+- Unique: quarter_id + quarter + year per company
+- Unique: quarter_id + category for category-based schedules
+- Foreign keys with CASCADE or RESTRICT as appropriate
+
